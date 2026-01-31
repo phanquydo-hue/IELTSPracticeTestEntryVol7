@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IELTS Answer Sheet - VOL 7 Test 1</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Thư viện chụp màn hình canvas -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        .correct { background-color: #d1fae5; border-color: #10b981; }
+        .incorrect { background-color: #fee2e2; border-color: #ef4444; }
+        .answer-key { font-size: 0.8rem; color: #059669; margin-top: 0.25rem; font-weight: bold; }
+        /* Style để đảm bảo ảnh chụp đẹp hơn */
+        #capture-area { padding: 20px; border-radius: 24px; background: white; }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen font-sans pb-20">
+
+    <div class="max-w-5xl mx-auto px-4 py-8">
+        <!-- Thông tin tiêu đề -->
+        <div class="bg-white rounded-xl shadow-sm p-6 mb-8 border border-gray-100">
+            <h1 class="text-3xl font-bold text-blue-800 mb-6 text-center uppercase">IELTS Practice Test Entry</h1>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Tên Bài Test</label>
+                    <input type="text" id="displayTestName" value="VOL 7 Test 1" disabled class="mt-1 block w-full border-gray-300 rounded-md shadow-sm bg-gray-100 p-2 font-bold text-blue-700">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Tên Học Viên</label>
+                    <input type="text" id="studentName" placeholder="Nhập họ tên..." class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Ngày Làm Bài</label>
+                    <input type="date" id="testDate" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2">
+                </div>
+            </div>
+        </div>
+
+        <!-- Các Tab Chuyển Đổi -->
+        <div class="flex space-x-2 mb-6 bg-gray-200 p-1 rounded-lg">
+            <button onclick="switchTab('listening')" id="tab-listening" class="flex-1 py-2 text-center rounded-md font-semibold transition-all bg-white text-blue-600 shadow-sm">LISTENING</button>
+            <button onclick="switchTab('reading')" id="tab-reading" class="flex-1 py-2 text-center rounded-md font-semibold transition-all text-gray-600 hover:bg-gray-100">READING</button>
+        </div>
+
+        <!-- Nội dung Form -->
+        <form id="answerForm">
+            <!-- Phần Listening -->
+            <div id="section-listening" class="section-content">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <script>
+                        const listeningParts = [
+                            { title: 'Part 1', start: 1, end: 10 },
+                            { title: 'Part 2', start: 11, end: 20 },
+                            { title: 'Part 3', start: 21, end: 30 },
+                            { title: 'Part 4', start: 31, end: 40 }
+                        ];
+
+                        listeningParts.forEach(part => {
+                            document.write(`
+                                <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-100">
+                                    <h3 class="font-bold text-blue-600 border-b pb-2 mb-4 text-lg">${part.title}</h3>
+                                    <div class="space-y-3">
+                            `);
+                            for (let i = part.start; i <= part.end; i++) {
+                                document.write(`
+                                    <div class="flex flex-col">
+                                        <div class="flex items-center space-x-2">
+                                            <span class="text-gray-400 w-6 font-medium">${i}.</span>
+                                            <input type="text" data-skill="listening" data-q="${i}" class="answer-input w-full border border-gray-200 rounded p-1 text-sm focus:outline-none focus:ring-1 focus:ring-blue-400">
+                                            <span id="feedback-listening-${i}" class="hidden"></span>
+                                        </div>
+                                        <div id="key-listening-${i}" class="answer-key hidden"></div>
+                                    </div>
+                                `);
+                            }
+                            document.write(`</div></div>`);
+                        });
+                    </script>
+                </div>
+            </div>
+
+            <!-- Phần Reading -->
+            <div id="section-reading" class="section-content hidden">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <script>
+                        const readingPassages = [
+                            { title: 'Passage 1', start: 1, end: 13 },
+                            { title: 'Passage 2', start: 14, end: 26 },
+                            { title: 'Passage 3', start: 27, end: 40 }
+                        ];
+
+                        readingPassages.forEach(pass => {
+                            document.write(`
+                                <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-100">
+                                    <h3 class="font-bold text-green-600 border-b pb-2 mb-4 text-lg">${pass.title}</h3>
+                                    <div class="space-y-3">
+                            `);
+                            for (let i = pass.start; i <= pass.end; i++) {
+                                document.write(`
+                                    <div class="flex flex-col">
+                                        <div class="flex items-center space-x-2">
+                                            <span class="text-gray-400 w-6 font-medium">${i}.</span>
+                                            <input type="text" data-skill="reading" data-q="${i}" class="answer-input w-full border border-gray-200 rounded p-1 text-sm focus:outline-none focus:ring-1 focus:ring-green-400">
+                                            <span id="feedback-reading-${i}" class="hidden"></span>
+                                        </div>
+                                        <div id="key-reading-${i}" class="answer-key hidden"></div>
+                                    </div>
+                                `);
+                            }
+                            document.write(`</div></div>`);
+                        });
+                    </script>
+                </div>
+            </div>
+
+            <!-- Nút hành động và Kết quả -->
+            <div class="mt-12 flex flex-col items-center">
+                <!-- Khu vực chụp ảnh kết quả -->
+                <div id="result-summary" class="hidden mb-10 w-full max-w-2xl">
+                    <div id="capture-area" class="border-2 border-blue-100 shadow-2xl relative">
+                        <!-- Watermark / Header trong ảnh -->
+                        <div class="text-center mb-6">
+                            <h2 class="text-2xl font-black text-blue-900 uppercase tracking-widest">IELTS TEST RESULT</h2>
+                            <p class="text-gray-500 text-sm">Cung cấp bởi IELTS Practice Form</p>
+                        </div>
+                        
+                        <!-- Thông tin học viên trong ảnh -->
+                        <div class="grid grid-cols-2 gap-4 mb-8 text-left px-4">
+                            <div>
+                                <p class="text-xs text-gray-400 uppercase">Học viên</p>
+                                <p id="res-student-name" class="font-bold text-gray-800 text-lg">-</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-xs text-gray-400 uppercase">Ngày làm bài</p>
+                                <p id="res-test-date" class="font-bold text-gray-800 text-lg">-</p>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-400 uppercase">Bài Test</p>
+                                <p class="font-bold text-blue-700">VOL 7 Test 1</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Listening Score Box -->
+                            <div class="bg-blue-50 p-6 rounded-2xl border border-blue-100 relative overflow-hidden">
+                                <p class="text-sm font-bold text-blue-600 uppercase mb-2">Listening Score</p>
+                                <div class="flex flex-col items-center">
+                                    <span id="score-listening" class="text-4xl font-black text-blue-800">0/40</span>
+                                    <div class="mt-2 px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-lg">
+                                        Band <span id="band-listening">0.0</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Reading Score Box -->
+                            <div class="bg-green-50 p-6 rounded-2xl border border-green-100 relative overflow-hidden">
+                                <p class="text-sm font-bold text-green-600 uppercase mb-2">Reading Score</p>
+                                <div class="flex flex-col items-center">
+                                    <span id="score-reading" class="text-4xl font-black text-green-800">0/40</span>
+                                    <div class="mt-2 px-4 py-1 bg-green-600 text-white rounded-full font-bold text-lg">
+                                        Band <span id="band-reading">0.0</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8 text-center text-[10px] text-gray-300 italic">
+                            * Kết quả dựa trên bảng quy đổi điểm chuẩn IELTS Academic.
+                        </div>
+                    </div>
+
+                    <!-- Nút lưu ảnh (Chỉ hiện sau khi nộp bài) -->
+                    <div class="flex justify-center mt-6">
+                        <button type="button" onclick="saveAsImage()" class="flex items-center space-x-2 bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3 px-8 rounded-full shadow-md transition-all active:scale-95">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                            <span>LƯU ẢNH KẾT QUẢ</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button type="button" onclick="gradeTest()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-12 rounded-full shadow-lg transition-all transform hover:scale-105 active:scale-95">
+                        NỘP BÀI & CHẤM ĐIỂM
+                    </button>
+                    <button type="button" onclick="resetForm()" class="bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold py-4 px-10 rounded-full transition-all active:scale-95">
+                        LÀM LẠI
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        const keys = {
+            listening: {
+                1: "city", 2: "photos", 3: "round", 4: "decorations", 5: "menu", 
+                6: "sandwiches", 7: "5995", 8: "cake", 9: "izard", 10: "15 october",
+                11: "g", 12: "b", 13: "a", 14: "d", 15: "h", 16: "f", 17: "b", 18: "h", 19: "e", 20: "g",
+                21: "c", 22: "a", 23: "b", 24: "b", 25: "c", 26: "f", 27: "g", 28: "e", 29: "c", 30: "d",
+                31: "public", 32: "uncomfortable", 33: "freedom", 34: "taxes", 35: "government", 
+                36: "polluted", 37: "lanes", 38: "relationships", 39: "advertisements", 40: "shopping malls"
+            },
+            reading: {
+                1: "raindrops", 2: "stomach", 3: "pores", 4: "vacuum", 5: "frogs", 
+                6: "true", 7: "true", 8: "false", 9: "not given", 10: "false", 11: "not given", 12: "true", 13: "false",
+                14: "d", 15: "c", 16: "a", 17: "not given", 18: "yes", 19: "no", 20: "yes", 
+                21: "yes", 22: "c", 23: "a", 24: "f", 25: "d", 26: "e",
+                27: "v", 28: "iii", 29: "i", 30: "iv", 31: "vi", 32: "e", 33: "d", 34: "c", 35: "b", 
+                36: "c", 37: "sub-arctic", 38: "short", 39: ["predatory animals", "animals"], 40: "c"
+            }
+        };
+
+        function getBandScore(correct) {
+            if (correct >= 39) return "9.0";
+            if (correct >= 37) return "8.5";
+            if (correct >= 35) return "8.0";
+            if (correct >= 32) return "7.5";
+            if (correct >= 30) return "7.0";
+            if (correct >= 26) return "6.5";
+            if (correct >= 23) return "6.0";
+            if (correct >= 18) return "5.5";
+            if (correct >= 16) return "5.0";
+            if (correct >= 13) return "4.5";
+            if (correct >= 10) return "4.0";
+            if (correct >= 8) return "3.5";
+            if (correct >= 6) return "3.0";
+            if (correct >= 4) return "2.5";
+            return "0.0";
+        }
+
+        function switchTab(skill) {
+            document.querySelectorAll('.section-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`section-${skill}`).classList.remove('hidden');
+
+            document.querySelectorAll('[id^="tab-"]').forEach(el => {
+                el.classList.remove('bg-white', 'text-blue-600', 'text-green-600', 'shadow-sm');
+                el.classList.add('text-gray-600');
+            });
+            const activeTab = document.getElementById(`tab-${skill}`);
+            activeTab.classList.add('bg-white', 'shadow-sm');
+            activeTab.classList.remove('text-gray-600');
+            activeTab.classList.add(skill === 'listening' ? 'text-blue-600' : 'text-green-600');
+        }
+
+        function normalize(str) {
+            return str ? str.trim().toLowerCase().replace(/\s+/g, ' ') : '';
+        }
+
+        function gradeTest() {
+            let listeningScore = 0;
+            let readingScore = 0;
+
+            const name = document.getElementById('studentName').value || "Học viên ẩn danh";
+            const dateStr = document.getElementById('testDate').value;
+            const dateObj = dateStr ? new Date(dateStr) : new Date();
+            const formattedDate = dateObj.toLocaleDateString('vi-VN');
+
+            // Cập nhật thông tin vào vùng hiển thị kết quả
+            document.getElementById('res-student-name').innerText = name;
+            document.getElementById('res-test-date').innerText = formattedDate;
+
+            // Chấm Listening
+            for (let i = 1; i <= 40; i++) {
+                const input = document.querySelector(`input[data-skill="listening"][data-q="${i}"]`);
+                const userAns = normalize(input.value);
+                const correctAns = keys.listening[i];
+                const feedback = document.getElementById(`feedback-listening-${i}`);
+                const keyDisplay = document.getElementById(`key-listening-${i}`);
+
+                input.classList.remove('correct', 'incorrect');
+                if (userAns === normalize(correctAns)) {
+                    listeningScore++;
+                    input.classList.add('correct');
+                    feedback.innerHTML = '✅';
+                } else {
+                    input.classList.add('incorrect');
+                    feedback.innerHTML = '❌';
+                }
+                feedback.classList.remove('hidden');
+                keyDisplay.innerText = `K: ${correctAns.toUpperCase()}`;
+                keyDisplay.classList.remove('hidden');
+            }
+
+            // Chấm Reading
+            for (let i = 1; i <= 40; i++) {
+                const input = document.querySelector(`input[data-skill="reading"][data-q="${i}"]`);
+                const userAns = normalize(input.value);
+                const correctAns = keys.reading[i];
+                const feedback = document.getElementById(`feedback-reading-${i}`);
+                const keyDisplay = document.getElementById(`key-reading-${i}`);
+
+                input.classList.remove('correct', 'incorrect');
+                let isCorrect = false;
+                if (Array.isArray(correctAns)) {
+                    isCorrect = correctAns.some(ans => normalize(ans) === userAns);
+                } else {
+                    isCorrect = userAns === normalize(correctAns);
+                }
+
+                if (isCorrect) {
+                    readingScore++;
+                    input.classList.add('correct');
+                    feedback.innerHTML = '✅';
+                } else {
+                    input.classList.add('incorrect');
+                    feedback.innerHTML = '❌';
+                }
+                feedback.classList.remove('hidden');
+                const displayKey = Array.isArray(correctAns) ? correctAns[0] : correctAns;
+                keyDisplay.innerText = `K: ${displayKey.toUpperCase()}`;
+                keyDisplay.classList.remove('hidden');
+            }
+
+            // Hiển thị kết quả và Band Score
+            document.getElementById('score-listening').innerText = `${listeningScore}/40`;
+            document.getElementById('band-listening').innerText = getBandScore(listeningScore);
+            
+            document.getElementById('score-reading').innerText = `${readingScore}/40`;
+            document.getElementById('band-reading').innerText = getBandScore(readingScore);
+
+            document.getElementById('result-summary').classList.remove('hidden');
+            
+            // Cuộn lên xem điểm
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Chức năng lưu ảnh quan trọng
+        function saveAsImage() {
+            const area = document.getElementById('capture-area');
+            const studentName = document.getElementById('studentName').value || "hoc_vien";
+            const fileName = `Ket_qua_IELTS_${studentName.replace(/\s+/g, '_')}.png`;
+
+            // Tạm thời bỏ shadow để ảnh chụp sạch hơn
+            area.style.boxShadow = 'none';
+
+            html2canvas(area, {
+                scale: 2, // Tăng chất lượng ảnh
+                backgroundColor: "#ffffff",
+                useCORS: true,
+                logging: false
+            }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = fileName;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+                
+                // Trả lại shadow cho UI
+                area.style.boxShadow = '';
+            }).catch(err => {
+                console.error("Lỗi khi lưu ảnh:", err);
+                alert("Rất tiếc, không thể tạo ảnh. Bạn có thể chụp ảnh màn hình thủ công.");
+            });
+        }
+
+        function resetForm() {
+            if (confirm('Bạn có chắc chắn muốn xóa hết đáp án để làm lại không?')) {
+                document.getElementById('answerForm').reset();
+                document.querySelectorAll('.answer-input').forEach(el => {
+                    el.classList.remove('correct', 'incorrect');
+                });
+                document.querySelectorAll('[id^="feedback-"]').forEach(el => el.classList.add('hidden'));
+                document.querySelectorAll('.answer-key').forEach(el => el.classList.add('hidden'));
+                document.getElementById('result-summary').classList.add('hidden');
+            }
+        }
+
+        document.getElementById('testDate').valueAsDate = new Date();
+    </script>
+</body>
+</html>
